@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Truth Or Dare</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+<div class="container">
+  <div class="card">
+
+    <div class="header">
+      <h1>🎲 Truth Or Dare</h1>
+      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+        🌙 <span>Dark</span>
+      </button>
+    </div>
+
+    <p class="player">Player: <span id="playerName">-</span></p>
+
+    <div class="question-box" id="result">
+      Klik Truth / Dare untuk mulai
+    </div>
+
+    <div class="actions">
+      <button id="truthBtn" class="truth" onclick="getTruth()">Truth</button>
+      <button id="dareBtn" class="dare" onclick="getDare()">Dare</button>
+    </div>
+
+    <input
+      type="text"
+      id="nameInput"
+      placeholder="Nama pemain"
+      onkeydown="if(event.key==='Enter') addPlayer()"
+    />
+
+    <div class="player-actions">
+      <button class="add" onclick="addPlayer()">Add Player</button>
+      <button class="next" onclick="nextPlayer()">Next Player</button>
+    </div>
+
+    <div class="stats">
+      <span>Truth: <b id="truthCount">0</b></span>
+      <span>Dare: <b id="dareCount">0</b></span>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s;
+}
+
+body.dark {
+  background: radial-gradient(circle at top, #1f2933, #020617);
+}
+
+body.light {
+  background: radial-gradient(circle at top, #f8fafc, #e2e8f0);
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  width: 340px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 20px;
+  color: white;
+  box-shadow: 0 0 30px rgba(0,255,255,0.35);
+  transition: background 0.4s, box-shadow 0.4s;
+}
+
+body.light .card {
+  background: white;
+  color: #111;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.theme-toggle {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  transition: transform 0.2s;
+}
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.player {
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+.question-box {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.25);
+  text-align: center;
+  min-height: 50px;
+  animation: fadeIn 0.3s ease;
+}
+
+body.light .question-box {
+  background: #f1f5f9;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+  color: inherit;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.truth {
+  background: #22d3ee;
+}
+.dare {
+  background: #fb7185;
+}
+
+button:hover {
+  box-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: none;
+}
+
+.player-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.add {
+  background: #22c55e;
+}
+.next {
+  background: #3b82f6;
+}
+
+/* Theme-aware color for the theme toggle button */
+/* When dark mode is active, show the button in white */
+body.dark .theme-toggle {
+  color: white;
+}
+
+/* When light mode is active, show the button in black */
+body.light .theme-toggle {
+  color: #111;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(4px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+@keyframes fadeOut {
+  from {opacity: 1; transform: translateY(0);}
+  to {opacity: 0; transform: translateY(4px);}
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+button:disabled:hover {
+  box-shadow: none;
+}
+
+/* ===== FULL WIDTH BUTTON FIX (ADD ONLY) ===== */
+
+/* Truth & Dare full width */
+.actions {
+  display: flex;
+}
+
+.actions button {
+  flex: 1;
+}
+
+/* Tambah & Next full width */
+.player-actions {
+  display: flex;
+}
+
+.player-actions button {
+  flex: 1;
+}
+
+/* Smooth hover lift (consistent with existing style) */
+.actions button:hover:not(:disabled),
+.player-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+/* Active press */
+.actions button:active:not(:disabled),
+.player-actions button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+/* ===== END FULL WIDTH BUTTON FIX ===== */
